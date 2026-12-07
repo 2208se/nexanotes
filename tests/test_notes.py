@@ -31,3 +31,22 @@ def test_import_yaml(client):
     assert r.status_code == 201
     assert r.get_json() == {"imported": 2}
     assert len(client.get("/notes").get_json()) == 2
+
+def test_search_prevents_sql_injection(client):
+    client.post("/notes", json={"title": "Private note"})
+    client.post("/notes", json={"title": "Another note"})
+
+    response = client.get("/notes/search?q=x%27%20OR%20%271%27%3D%271")
+
+    assert response.status_code == 200
+    assert response.get_json() == []
+
+
+
+def test_import_invalid_yaml(client):
+    response = client.post(
+        "/notes/import",
+        data="title: [invalid yaml",
+    )
+
+    assert response.status_code == 400

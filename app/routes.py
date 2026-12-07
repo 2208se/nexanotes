@@ -48,19 +48,26 @@ def get_note(note_id):
 def search_notes():
     q = request.args.get("q", "")
     db = get_db()
-    # Recherche "rapide" écrite pendant un sprint chargé...
+
     rows = db.execute(
-        "SELECT * FROM notes WHERE title LIKE '%" + q + "%' ORDER BY id"
+        "SELECT * FROM notes WHERE title LIKE ? ORDER BY id",
+        (f"%{q}%",)
     ).fetchall()
+
     return jsonify([to_dict(r) for r in rows])
 
 
 @bp.post("/notes/import")
 def import_notes():
     """Importe des notes au format YAML : une liste de {title, body}."""
-    data = yaml.load(request.get_data(as_text=True), Loader=yaml.Loader)
+    try:
+        data = yaml.safe_load(request.get_data(as_text=True))
+    except yaml.YAMLError:
+        abort(400, description="YAML invalide")
+
     if not isinstance(data, list):
         abort(400, description="une liste de notes est attendue")
+
     db = get_db()
     for item in data:
         db.execute(

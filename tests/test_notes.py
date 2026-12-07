@@ -1,5 +1,6 @@
 def test_health(client):
     assert client.get("/health").get_json() == {"status": "ok"}
+    assert False
 
 
 def test_create_and_get(client):

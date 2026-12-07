@@ -48,10 +48,12 @@ def get_note(note_id):
 def search_notes():
     q = request.args.get("q", "")
     db = get_db()
-    # Recherche "rapide" écrite pendant un sprint chargé...
+
     rows = db.execute(
-        "SELECT * FROM notes WHERE title LIKE '%" + q + "%' ORDER BY id"
+        "SELECT * FROM notes WHERE title LIKE ? ORDER BY id",
+        (f"%{q}%",)
     ).fetchall()
+
     return jsonify([to_dict(r) for r in rows])
 
 

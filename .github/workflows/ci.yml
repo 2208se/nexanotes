@@ -80,7 +80,7 @@ jobs:
         with:
           image-ref: nexanotes:local
           scan-type: image
-          scanners: vuln, misconfig, secret
+          scanners: vuln,misconfig,secret
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"

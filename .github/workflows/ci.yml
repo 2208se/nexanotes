@@ -84,7 +84,7 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
-          trivyignore: .trivyignore
+          trivyignores: .trivyignore
 
   iac:
     runs-on: ubuntu-latest

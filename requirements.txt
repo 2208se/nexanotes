@@ -1,5 +1,5 @@
 flask==2.2.5
-werkzeug==2.2.3
+werkzeug==3.0.3
 pyyaml==6.0.2
 requests==2.25.0
 gunicorn==22.0.0

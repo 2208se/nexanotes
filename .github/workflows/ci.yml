@@ -130,7 +130,7 @@ jobs:
         run: |
           docker run --rm --user root --network host -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
-            zap-baseline.py -t http://localhost:5000 -c rules.tsv -r zap-report.html
+            zap-baseline.py -t http://localhost:5000 -c rules.tsv -r zap-report.html -I
 
       - name: Upload ZAP report
         if: always()

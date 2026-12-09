@@ -1,3 +1,4 @@
+
 """NexaNotes : API de prise de notes (application pédagogique VOLONTAIREMENT vulnérable)."""
 from flask import Flask
 
@@ -12,4 +13,12 @@ def create_app(test_config=None):
         app.config.update(test_config)
     db.init_app(app)
     app.register_blueprint(bp)
+
+    @app.after_request
+    def add_security_headers(response):
+        response.headers["Content-Security-Policy"] = "default-src 'self'"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+
     return app

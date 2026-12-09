@@ -1,9 +1,15 @@
+
 import yaml
 from flask import Blueprint, abort, jsonify, request
 
 from .db import get_db
 
 bp = Blueprint("notes", __name__)
+
+
+@bp.get("/")
+def index():
+    return jsonify(status="ok", service="NexaNotes")
 
 
 def to_dict(row):
@@ -27,18 +33,24 @@ def create_note():
     title = (data.get("title") or "").strip()
     if not title:
         abort(400, description="title est obligatoire")
+
     db = get_db()
     cur = db.execute(
-        "INSERT INTO notes (title, body) VALUES (?, ?)", (title, data.get("body", ""))
+        "INSERT INTO notes (title, body) VALUES (?, ?)",
+        (title, data.get("body", ""))
     )
     db.commit()
-    row = db.execute("SELECT * FROM notes WHERE id = ?", (cur.lastrowid,)).fetchone()
+    row = db.execute(
+        "SELECT * FROM notes WHERE id = ?", (cur.lastrowid,)
+    ).fetchone()
     return jsonify(to_dict(row)), 201
 
 
 @bp.get("/notes/<int:note_id>")
 def get_note(note_id):
-    row = get_db().execute("SELECT * FROM notes WHERE id = ?", (note_id,)).fetchone()
+    row = get_db().execute(
+        "SELECT * FROM notes WHERE id = ?", (note_id,)
+    ).fetchone()
     if row is None:
         abort(404)
     return jsonify(to_dict(row))

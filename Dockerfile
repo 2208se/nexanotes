@@ -18,7 +18,6 @@ COPY --from=builder /install /usr/local/
 COPY --chown=appuser:appuser . .
 RUN chown appuser:appuser /app
 
-USER 10001
 
 EXPOSE 5000
 CMD ["gunicorn", "-b", "0.0.0.0:5000", "wsgi:app"]

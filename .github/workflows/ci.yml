@@ -113,11 +113,22 @@ jobs:
         run: |
           docker build -t nexanotes .
           docker run -d --name nexanotes -p 5000:5000 nexanotes
-          for i in $(seq 1 30); do curl -fsS http://localhost:5000/health && break; sleep 1; done
+
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:5000/health; then
+              echo "NexaNotes is ready"
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "NexaNotes failed to start. Container logs:"
+          docker logs nexanotes
+          exit 1
 
       - name: ZAP baseline scan
         run: |
-          docker run --rm --network host -v "$PWD:/zap/wrk:rw" \
+          docker run --rm --user root --network host -v "$PWD:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:5000 -c rules.tsv -r zap-report.html
 

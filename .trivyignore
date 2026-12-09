@@ -1,0 +1,6 @@
+# Hypothetical exception — CVE-2024-34069
+# Justification: migration to Flask 3 was not possible at the time.
+# Responsible: Selssabila Kiouaz
+# Ticket: NEXANOTES-SEC-001
+# exp: 2026-12-15
+# Exception not active: the vulnerable dependency has been updated.

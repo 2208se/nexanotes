@@ -1,0 +1,8 @@
+.git
+.venv
+tests/
+*.db
+.env
+
+infra/
+k8s/

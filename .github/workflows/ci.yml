@@ -80,7 +80,21 @@ jobs:
         with:
           image-ref: nexanotes:local
           scan-type: image
-          scanners: vuln
+          scanners: vuln,misconfig,secret
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+          trivyignores: .trivyignore
+
+  iac:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Checkov
+        run: pip install checkov
+
+      - name: Scan infrastructure as code
+        run: checkov -d infra/ -d k8s/

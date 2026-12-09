@@ -50,3 +50,11 @@ def test_import_invalid_yaml(client):
     )
 
     assert response.status_code == 400
+
+
+def test_security_headers(client):
+    response = client.get("/health")
+
+    assert response.headers["Content-Security-Policy"] == "default-src 'self'"
+    assert response.headers["X-Frame-Options"] == "DENY"
+    assert response.headers["X-Content-Type-Options"] == "nosniff"

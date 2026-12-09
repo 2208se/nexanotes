@@ -1,0 +1,7 @@
+
+skip-check:
+  - CKV2_AWS_62 # No event-driven workflow is defined for this pedagogical exports bucket. Ticket: NEXANOTES-SEC-001
+  - CKV_AWS_144 # Cross-region replication is outside the scope of this single-region educational lab. Ticket: NEXANOTES-SEC-002
+  - CKV2_AWS_5 # The example security group is not attached to an EC2 instance or network interface in this lab. Ticket: NEXANOTES-SEC-003
+
+  - CKV_K8S_43 # TP requires a versioned image; a registry digest is not provided in this lab. Ticket: NEXANOTES-SEC-004
